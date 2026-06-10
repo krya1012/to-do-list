@@ -11,8 +11,8 @@ as a series of stages, each adding requirements on top of the previous one. The 
 To-Do List (Python)/task/todolist/todolist.py
 ```
 
-This is the only file that should normally be edited; it currently implements through stage 3
-("Deadlines are scary, aren't they").
+This is the only file that should normally be edited; it currently implements through stage 4
+("Bye-bye, completed tasks"), the final stage.
 
 ## Stages
 

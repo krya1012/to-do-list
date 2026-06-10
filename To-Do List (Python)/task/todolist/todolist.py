@@ -48,14 +48,29 @@ def print_week_tasks():
         print()
 
 
+def print_tasks_with_deadline(rows):
+    for i, row in enumerate(rows, 1):
+        print(f"{i}. {row}. {row.deadline.day} {row.deadline.strftime('%b')}")
+
+
 def print_all_tasks():
     rows = session.query(Table).order_by(Table.deadline).all()
     print("All tasks:")
     if not rows:
         print("Nothing to do!")
     else:
-        for i, row in enumerate(rows, 1):
-            print(f"{i}. {row}. {row.deadline.day} {row.deadline.strftime('%b')}")
+        print_tasks_with_deadline(rows)
+    print()
+
+
+def print_missed_tasks():
+    today = datetime.today().date()
+    rows = session.query(Table).filter(Table.deadline < today).order_by(Table.deadline).all()
+    print("Missed tasks:")
+    if not rows:
+        print("All tasks have been completed!")
+    else:
+        print_tasks_with_deadline(rows)
     print()
 
 
@@ -68,12 +83,28 @@ def add_task():
     print("The task has been added!\n")
 
 
+def delete_task():
+    print("Choose the number of the task you want to delete:")
+    rows = session.query(Table).order_by(Table.deadline).all()
+    if not rows:
+        print("Nothing to delete")
+    else:
+        print_tasks_with_deadline(rows)
+        choice = input("> ")
+        session.delete(rows[int(choice) - 1])
+        session.commit()
+        print("The task has been deleted!")
+    print()
+
+
 def main():
     while True:
         print("1) Today's tasks")
         print("2) Week's tasks")
         print("3) All tasks")
-        print("4) Add a task")
+        print("4) Missed tasks")
+        print("5) Add a task")
+        print("6) Delete a task")
         print("0) Exit")
         choice = input("> ")
 
@@ -88,7 +119,13 @@ def main():
             print_all_tasks()
         elif choice == "4":
             print()
+            print_missed_tasks()
+        elif choice == "5":
+            print()
             add_task()
+        elif choice == "6":
+            print()
+            delete_task()
         elif choice == "0":
             print("\nBye!")
             break
