@@ -1,0 +1,12 @@
+# Ignore everything by default...
+*
+
+# ...but allow traversal into directories
+!*/
+
+# ...and allow .py and .md files at any depth
+!*.py
+!*.md
+
+# always keep this file
+!.gitignore
